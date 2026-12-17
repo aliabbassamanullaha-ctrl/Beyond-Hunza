@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Beyond Hunza</title>
+<meta name="claude:search" content="A landing page for an example mountain travel brand in Hunza. Layered parallax mountain hero, a pinned scroll section with an altitude counter from Gilgit to Khunjerab Pass, and trip cards that stick and stack. Illustrated sunset style, scroll animation demo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap">
+<style>
+/* layout: parallax hero -> pinned climb -> stacking cards -> night finale. single committed dusk look */
+:root{--ink:#0d0b1f;--paper:#fff3e2;--apricot:#ff9a5c;--rose:#e2607e;--violet:#4b3470;--mute:#c4b4cf;
+--display:Anton,Impact,sans-serif;--body:Inter,system-ui,sans-serif;--it:Fraunces,Georgia,serif;
+--g:max(16px,env(safe-area-inset-left,0px));color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font:400 16px/1.6 var(--body);overflow-x:clip}
+.pin{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden}
+#hero{height:260vh}
+#hero .stage{background:linear-gradient(#241946 0%,#6b3c78 38%,#e2607e 62%,#ff9a5c 82%)}
+.layer{position:absolute;left:-6%;width:112%;bottom:-2px;will-change:transform}
+.layer svg{display:block;width:100%;height:100%}
+#sun{position:absolute;left:50%;top:30%;width:min(44vw,380px);aspect-ratio:1;border-radius:50%;margin-left:calc(min(44vw,380px)/-2);background:radial-gradient(circle,#fff0c4 0%,#ffc27a 45%,#ff9a5c 70%);box-shadow:0 0 120px 60px #ff9a5c66}
+#word{position:absolute;left:0;right:0;top:19%;text-align:center;font:400 clamp(92px,25vw,370px)/.9 var(--display);letter-spacing:.01em;color:var(--paper);will-change:transform;margin:0}
+#kicker{position:absolute;left:0;right:0;top:12%;text-align:center;font:italic 400 clamp(26px,4.4vw,58px)/1 var(--it);margin:0}
+nav{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px));font-weight:600;font-size:13px}
+nav a,.btn{color:var(--paper);text-decoration:none;border:1px solid #fff3e266;border-radius:99px;padding:10px 18px;transition:.35s}
+nav a:hover,.btn:hover{background:var(--paper);color:var(--ink)}
+#tag{position:absolute;z-index:10;bottom:6%;left:0;right:0;text-align:center;padding-inline:var(--g)}
+#tag p{margin:0 auto 16px;max-width:42ch}
+#reveal{position:absolute;z-index:10;left:0;right:0;top:30%;text-align:center;padding-inline:var(--g);opacity:0}
+#reveal h2{font:400 clamp(44px,8vw,120px)/.98 var(--display);margin:0;text-transform:uppercase;text-wrap:balance}
+#climb{height:450vh}
+#climb .stage{display:flex;align-items:center;transition:background .8s}
+.cw{width:100%;max-width:1200px;margin:auto;padding-inline:var(--g);display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+#alt{font:400 clamp(96px,17vw,250px)/.9 var(--display);font-variant-numeric:tabular-nums;color:var(--apricot)}
+#alt small{font-size:.22em;color:var(--paper);margin-left:.3em}
+#bar{height:3px;background:#fff3e21f;margin-top:26px}
+#bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--apricot));transform-origin:left;transform:scaleX(0)}
+.stops{display:grid;min-width:0}
+.stop{grid-area:1/1;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .7s cubic-bezier(.2,.75,.15,1)}
+.stop.on{opacity:1;transform:none}
+.stop h3{font:400 clamp(34px,4.6vw,64px)/1 var(--display);text-transform:uppercase;margin:8px 0 14px}
+.stop p{margin:0;color:var(--mute);max-width:38ch}
+#trips{padding:110px var(--g) 30vh}
+#trips header{text-align:center;margin-bottom:60px}
+#trips h2,#end h2{font:400 clamp(48px,9vw,130px)/.95 var(--display);text-transform:uppercase;margin:0}
+.card{position:sticky;max-width:1100px;margin:0 auto 38vh;height:min(540px,72svh);min-height:420px;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;transform-origin:50% 0;box-shadow:0 -18px 50px #0009;will-change:transform}
+.card:last-child{margin-bottom:0}
+.card .t{padding:clamp(22px,4vw,54px);display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
+.card h3{font:400 clamp(34px,5vw,72px)/.98 var(--display);text-transform:uppercase;margin:6px 0 14px}
+.card p{margin:0;max-width:36ch}
+.card .m{display:flex;gap:10px;flex-wrap:wrap}
+.card .m span{border:1px solid currentColor;border-radius:99px;padding:6px 14px;font-size:13px}
+.pic{position:relative;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#end{position:relative;text-align:center;padding:24vh var(--g) 18vh;background:radial-gradient(ellipse at 50% 110%,#4b3470,var(--ink) 70%);overflow:hidden}
+#end p{color:var(--mute);margin:22px auto 32px;max-width:44ch}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+#end>*:not(#stars){position:relative}
+#end .btn{display:inline-block;font-weight:600}
+@media(max-width:760px){.cw{grid-template-columns:1fr;gap:28px}.card{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:76svh}#word{top:26%}#kicker{top:19%}.card p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<section class="pin" id="hero"><div class="stage" id="hs">
+  <nav><span>BEYOND HUNZA</span><a href="#trips" data-go="trips">See the trips</a></nav>
+  <div id="sun"></div>
+  <p id="kicker">somewhere above the clouds is</p>
+  <h1 id="word">HUNZA</h1>
+  <div id="layers"></div>
+  <div id="tag"><p>Small-group journeys through the Karakoram, from apricot orchards to the highest paved border on earth.</p><a class="btn" href="#climb" data-go="climb">Start the climb ↓</a></div>
+  <div id="reveal"><div class="label">Keep scrolling</div><h2>The road only<br>goes up</h2></div>
+</div></section>
+
+<section class="pin" id="climb"><div class="stage" id="cs"><div class="cw">
+  <div><div class="label">Altitude</div><div id="alt">1,500<small>M</small></div><div id="bar"><i></i></div></div>
+  <div class="stops">
+    <div class="stop on"><div class="label">Day 1</div><h3>Gilgit</h3><p>Land between brown walls of rock, load the jeeps and follow the river north.</p></div>
+    <div class="stop"><div class="label">Day 3</div><h3>Karimabad</h3><p>Wake up under Rakaposhi. Walk to Baltit Fort before the village is awake.</p></div>
+    <div class="stop"><div class="label">Day 6</div><h3>Sost</h3><p>The last town. Truckers, salt tea and peaks that block out half the sky.</p></div>
+    <div class="stop"><div class="label">Day 8</div><h3>Khunjerab Pass</h3><p>4,693 metres. Pakistan behind you, China in front, and very little air.</p></div>
+  </div>
+</div></div></section>
+
+<section id="trips"><header><div class="label">Three ways in</div><h2>Pick your season</h2></header><div id="cards"></div></section>
+
+<section id="end"><canvas id="stars"></canvas><h2>See you<br>up there</h2><p>A concept site. Every name, price and line of copy here is a placeholder for you to replace.</p><a class="btn" href="#hero" data-go="hero">Back to base camp ↑</a></section>
+
+<script>
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rng(s){return()=>(s=s*16807%2147483647)/2147483647}
+function ridge(seed,base,amp){const r=rng(seed);let p=[[0,base],[1600,base]];
+  for(let k=0,a=amp;k<7;k++,a*=.54){const n=[p[0]];for(let i=1;i<p.length;i++){n.push([(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2+(r()-.55)*a],p[i])}p=n}
+  return 'M0 900L'+p.map(q=>q[0].toFixed(0)+' '+q[1].toFixed(0)).join('L')+'L1600 900Z'}
+const L=[[11,420,520,'#9a5a8d',.10,12],[23,520,460,'#714079',.22,22],[5,620,390,'#492b5f',.38,36],[41,720,300,'#291a42',.58,54],[77,810,200,'#0d0b1f',.82,78]];
+const box=$('#layers');
+const layers=L.map(([s,b,a,c,sp,m],i)=>{const d=document.createElement('div');d.className='layer';d.style.height='92%';d.style.zIndex=i<2?0:2+i;
+  d.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path fill="${c}" d="${ridge(s,b,a)}"/></svg>`;box.appendChild(d);return{d,sp,m}});
+$('#word').style.zIndex=1;
+const trips=[['Spring','Blossom trail','Apricot and cherry trees in full flower, slow days between villages.','7 days','From $890','#f7c9c4','#4a1830',['#f2a0a8','#c8617d','#6d2a4c'],9],
+['Summer','Glacier lines','Attabad by boat, Passu Cones on foot, two nights camped beside the ice.','10 days','From $1,340','#bfe3df','#0f3438',['#76b7b5','#35777c','#154348'],31],
+['Autumn','Gold season','Poplars turn yellow, the air turns sharp and every road looks painted.','9 days','From $1,120','#ffb35c','#431d05',['#e8833a','#a9471c','#5c210d'],58]];
+$('#cards').innerHTML=trips.map((t,i)=>`<article class="card" style="background:${t[5]};color:${t[6]};top:${70+i*26}px"><div class="t"><div><div class="label" style="color:inherit">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p></div><div class="m"><span>${t[3]}</span><span>${t[4]}</span></div></div><div class="pic"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><rect width="1600" height="900" fill="${t[7][0]}"/><circle cx="1050" cy="250" r="150" fill="${t[5]}"/>${t[7].map((c,j)=>`<path fill="${c}" opacity="${j?1:.55}" d="${ridge(t[8]+j*7,430+j*170,520-j*120)}"/>`).join('')}</svg></div></article>`).join('');
+const cards=[...document.querySelectorAll('.card')];
+const prog=e=>{const r=e.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const stops=[...document.querySelectorAll('.stop')], A=[1500,2500,2800,4693], bg=['#3a2150','#5a2b55','#2b2a5e','#0f1838'];
+let y1=0,y2=0,mx=0,tx=0;
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse')tx=e.clientX/innerWidth-.5});
+function frame(){
+  const a=prog($('#hero')),b=prog($('#climb'));
+  y1+=(a-y1)*(still?1:.09);y2+=(b-y2)*(still?1:.09);mx+=(tx-mx)*.06;
+  const h=$('#hs').clientHeight;
+  layers.forEach(l=>l.d.style.transform=`translate3d(${-mx*l.m}px,${y1*l.sp*h*.75}px,0) scale(${1+y1*l.sp*.45})`);
+  $('#sun').style.transform=`translate3d(${-mx*8}px,${y1*h*.55}px,0)`;
+  $('#word').style.transform=`translate3d(${mx*18}px,${y1*h*.85}px,0) scale(${1+y1*.3})`;
+  $('#word').style.opacity=1-cl((y1-.3)/.3);
+  $('#kicker').style.opacity=$('#tag').style.opacity=1-cl(y1/.22);
+  $('#tag').style.pointerEvents=y1>.15?'none':'';
+  const rv=cl((y1-.55)/.25);$('#reveal').style.opacity=rv;$('#reveal').style.transform=`translateY(${(1-rv)*60}px)`;
+  const k=cl((y2-.06)/.86)*3, i=Math.min(2,Math.floor(k)), f=k-i, e=f*f*(3-2*f);
+  $('#alt').innerHTML=Math.round(A[i]+(A[i+1]-A[i])*e).toLocaleString('en-US')+'<small>M</small>';
+  $('#bar i').style.transform=`scaleX(${k/3})`;
+  const on=Math.round(k);stops.forEach((s,j)=>s.classList.toggle('on',j==on));$('#cs').style.background=bg[on];
+  cards.forEach((c,j)=>{let d=0;for(let n=j+1;n<cards.length;n++){const t=cards[n].getBoundingClientRect().top;d+=cl(1-(t-70-n*26)/(innerHeight*.75))}
+    c.style.transform=`scale(${1-d*.055})`;c.style.filter=`brightness(${1-d*.2})`;
+    const r=c.getBoundingClientRect();c.querySelector('svg').style.transform=`scale(1.15) translateY(${cl(r.top/innerHeight,-1,1)*5}%)`});
+  requestAnimationFrame(frame)}
+frame();
+document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',ev=>{ev.preventDefault();document.getElementById(x.dataset.go).scrollIntoView({behavior:still?'auto':'smooth'})}));
+const cv=$('#stars'),cx=cv.getContext('2d'),R=rng(3),S=Array.from({length:160},()=>[R(),R(),R()*1.6+.4,R()*6]);
+function sky(t){const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight;cx.fillStyle='#fff3e2';
+  S.forEach(s=>{cx.globalAlpha=.35+.6*Math.abs(Math.sin(t/1400+s[3]));cx.beginPath();cx.arc(s[0]*w,s[1]*h,s[2],0,7);cx.fill()});if(!still)requestAnimationFrame(sky)}
+sky(0);
+</script>
+
+</body></html>
